@@ -1,0 +1,286 @@
+/* Series Detail Page Styles */
+
+/* Series info section */
+.series-info h1 {
+  color: #212529;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.series-info p {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.series-info .badge {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 15px;
+}
+
+/* Description styling */
+.series-info #seriesDescription {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #495057;
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+/* Cover image */
+#seriesCover {
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+#seriesCover:hover {
+  transform: scale(1.02);
+}
+
+/* Action buttons */
+.series-info .btn {
+  padding: 0.6rem 1.5rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.series-info .btn i {
+  margin-right: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border: none;
+  box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,123,255,0.4);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+  border: none;
+  box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #1e7e34, #155724);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(40,167,69,0.4);
+}
+
+/* Chapter list card */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-bottom: 1px solid #dee2e6;
+  border-radius: 12px 12px 0 0 !important;
+  padding: 1rem 1.5rem;
+}
+
+.card-header h5 {
+  color: #495057;
+  font-weight: 600;
+  margin: 0;
+}
+
+.card-header h5 i {
+  color: #007bff;
+  margin-right: 0.5rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Chapter buttons */
+.chapter-btn {
+  border: 1px solid #e9ecef;
+  color: #495057;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-align: left;
+  background: white;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-btn:hover {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0,123,255,0.2);
+}
+
+.chapter-btn i {
+  color: #6c757d;
+  transition: color 0.3s ease;
+}
+
+.chapter-btn:hover i {
+  color: white;
+}
+
+.chapter-btn .badge {
+  float: right;
+}
+
+/* Navigation buttons */
+.navbar .btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+.btn-outline-primary:hover {
+  background: #007bff;
+  color: white;
+}
+
+.btn-outline-secondary:hover {
+  background: #6c757d;
+  color: white;
+}
+
+/* Loading state */
+#seriesLoading .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Toast notifications */
+.alert {
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  color: #155724;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, #cce7ff, #b3d9ff);
+  color: #0c5460;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .series-info h1 {
+    font-size: 1.75rem;
+  }
+  
+  .series-info .d-flex {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .series-info .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  #seriesCover {
+    max-width: 100%;
+    margin-bottom: 2rem;
+  }
+  
+  .card-header {
+    padding: 1rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .chapter-btn {
+    font-size: 0.9rem;
+    padding: 0.7rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .series-info #seriesDescription {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .navbar .d-flex {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  
+  .navbar .btn-sm {
+    width: 100%;
+  }
+  
+  .series-info h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Animation for chapter buttons */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chapter-btn {
+  animation: slideInUp 0.3s ease;
+  animation-fill-mode: both;
+}
+
+.chapter-btn:nth-child(1) { animation-delay: 0.1s; }
+.chapter-btn:nth-child(2) { animation-delay: 0.2s; }
+.chapter-btn:nth-child(3) { animation-delay: 0.3s; }
+.chapter-btn:nth-child(4) { animation-delay: 0.4s; }
+.chapter-btn:nth-child(5) { animation-delay: 0.5s; }
+
+/* Favorite button animation */
+.btn-outline-primary:active {
+  transform: scale(0.95);
+}
+
+/* Status and type badges */
+.badge.bg-success {
+  background: linear-gradient(135deg, #28a745, #1e7e34) !important;
+}
+
+.badge.bg-primary {
+  background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+.badge.bg-info {
+  background: linear-gradient(135deg, #17a2b8, #138496) !important;
+}
+
+.badge.bg-warning {
+  background: linear-gradient(135deg, #ffc107, #e0a800) !important;
+  color: #212529 !important;
+}

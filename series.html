@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Series Details — MangaHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/series.css">
+</head>
+<body>
+<nav class="navbar navbar-light bg-light sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">← Back to MangaHub</a>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addToFavorites()">
+        <i class="fas fa-heart"></i> Add to Favorites
+      </button>
+      <button class="btn btn-outline-secondary btn-sm" onclick="shareSeries()">
+        <i class="fas fa-share"></i> Share
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <!-- Loading State -->
+  <div id="seriesLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">Loading series details...</p>
+  </div>
+
+  <!-- Series Details -->
+  <div id="seriesDetails" class="d-none">
+    <div class="row mb-4">
+      <div class="col-md-4">
+        <img id="seriesCover" class="img-fluid rounded shadow" alt="Series Cover" style="width: 100%; max-width: 400px;">
+      </div>
+      <div class="col-md-8">
+        <div class="series-info">
+          <h1 id="seriesTitle" class="mb-3">Series Title</h1>
+          <p class="text-muted mb-2"><strong>Author:</strong> <span id="seriesAuthor">Author Name</span></p>
+          <p class="text-muted mb-2"><strong>Status:</strong> <span id="seriesStatus" class="badge">Status</span></p>
+          <p class="text-muted mb-2"><strong>Type:</strong> <span id="seriesType" class="badge">Type</span></p>
+          <p class="text-muted mb-2"><strong>Genre:</strong> <span id="seriesGenre" class="badge bg-light text-dark">Genre</span></p>
+          <p class="text-muted mb-3"><strong>Latest Chapter:</strong> <span id="seriesLatest">Chapter Info</span></p>
+          
+          <div class="mb-4">
+            <h5>Description</h5>
+            <p id="seriesDescription" class="text-secondary">Series description will appear here...</p>
+          </div>
+          
+          <div class="d-flex gap-2 mb-3">
+            <button class="btn btn-primary" onclick="startReading()">
+              <i class="fas fa-play"></i> Start Reading
+            </button>
+            <button class="btn btn-success" onclick="readLatest()">
+              <i class="fas fa-bookmark"></i> Read Latest
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter List -->
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">
+          <i class="fas fa-list"></i> Chapters
+          <span id="chapterCount" class="badge bg-primary ms-2">0</span>
+        </h5>
+      </div>
+      <div class="card-body">
+        <div id="chapterList" class="row g-3">
+          <!-- Chapter buttons will be generated here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Enhanced mock data matching main.js
+const MOCK_SERIES = [
+  // 5 Manga
+  { 
+    id: 1, 
+    title: "One Piece", 
+    author: "Eiichiro Oda", 
+    cover: "assets/image/one-piece.jpg", 
+    latest: "Ch. 1159",
+    genre: "Action",
+    type: "manga",
+    status: "ongoing",
+    description: "Follow Monkey D. Luffy's epic journey to become the Pirate King",
+    chapters: 1159
+  },
+  { 
+    id: 2, 
+    title: "Demon Slayer", 
+    author: "Koyoharu Gotouge", 
+    cover: "assets/image/demon-slayer.jpg", 
+    latest: "Ch. 205",
+    genre: "Action",
+    type: "manga",
+    status: "completed",
+    description: "Tanjiro's quest to save his demon sister Nezuko",
+    chapters: 205
+  },
+  { 
+    id: 3, 
+    title: "My Hero Academia", 
+    author: "Kohei Horikoshi", 
+    cover: "assets/image/mha.jpg", 
+    latest: "Ch. 430",
+    genre: "Action",
+    type: "manga", 
+    status: "ongoing",
+    description: "In a world of heroes, Deku strives to become the greatest",
+    chapters: 430
+  },
+  { 
+    id: 4, 
+    title: "Attack on Titan", 
+    author: "Hajime Isayama", 
+    cover: "assets/image/aot.jpg", 
+    latest: "Ch. 139",
+    genre: "Action",
+    type: "manga",
+    status: "completed", 
+    description: "Humanity's fight for survival against the Titans",
+    chapters: 139
+  },
+  { 
+    id: 5, 
+    title: "Death Note", 
+    author: "Tsugumi Ohba", 
+    cover: "assets/image/death-note.jpg", 
+    latest: "Ch. 108",
+    genre: "Psychological",
+    type: "manga",
+    status: "completed",
+    description: "Light Yagami's twisted game with a death god's notebook",
+    chapters: 108
+  },
+
+  // 5 Manhwa
+  { 
+    id: 6, 
+    title: "Solo Leveling", 
+    author: "Jang Sung-Lak", 
+    cover: "assets/image/solo-leveling.jpg", 
+    latest: "Ch. 202",
+    genre: "Action",
+    type: "manhwa",
+    status: "completed",
+    description: "Sung Jin-Woo rises from the weakest hunter to the strongest",
+    chapters: 202
+  },
+  { 
+    id: 7, 
+    title: "Tower of God", 
+    author: "SIU", 
+    cover: "assets/image/tower-of-god.jpg", 
+    latest: "Ch. 649",
+    genre: "Adventure",
+    type: "manhwa",
+    status: "ongoing",
+    description: "Bam climbs the mysterious Tower to find his friend Rachel",
+    chapters: 649
+  },
+  { 
+    id: 8, 
+    title: "The Beginning After The End", 
+    author: "TurtleMe", 
+    cover: "assets/image/tbate.jpg", 
+    latest: "Ch. 225",
+    genre: "Fantasy",
+    type: "manhwa",
+    status: "ongoing",
+    description: "A king reborn in a magical world seeks to protect his new life",
+    chapters: 225
+  },
+  { 
+    id: 9, 
+    title: "Omniscient Reader's Viewpoint", 
+    author: "Sing Shong", 
+    cover: "assets/image/orv.jpg", 
+    latest: "Ch. 275",
+    genre: "Fantasy",
+    type: "manhwa", 
+    status: "ongoing",
+    description: "Kim Dokja finds himself inside his favorite web novel",
+    chapters: 275
+  },
+  { 
+    id: 10, 
+    title: "The God of High School", 
+    author: "Yongje Park", 
+    cover: "assets/image/goh.jpg", 
+    latest: "Ch. 569",
+    genre: "Action",
+    type: "manhwa",
+    status: "completed",
+    description: "High schoolers compete in a martial arts tournament with hidden powers",
+    chapters: 569
+  },
+
+  // 2 Additional Action Series
+  { 
+    id: 11, 
+    title: "Jujutsu Kaisen", 
+    author: "Gege Akutami", 
+    cover: "assets/image/jjk.jpg", 
+    latest: "Ch. 271",
+    genre: "Action",
+    type: "manga",
+    status: "ongoing", 
+    description: "Yuji Itadori battles cursed spirits in modern Japan",
+    chapters: 271
+  },
+  { 
+    id: 12, 
+    title: "Chainsaw Man", 
+    author: "Tatsuki Fujimoto", 
+    cover: "assets/image/chainsaw-man.jpg", 
+    latest: "Ch. 182",
+    genre: "Action",
+    type: "manga",
+    status: "ongoing",
+    description: "Denji becomes a devil hunter with chainsaw powers",
+    chapters: 182
+  }
+];
+
+// Series detail page functionality
+document.addEventListener('DOMContentLoaded', () => {
+  loadSeriesDetails();
+});
+
+function getQuery(name) {
+  return new URLSearchParams(location.search).get(name);
+}
+
+async function loadSeriesDetails() {
+  const seriesId = getQuery('id');
+  if (!seriesId) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  try {
+    // Find series from MOCK_SERIES data
+    const series = MOCK_SERIES.find(s => s.id === parseInt(seriesId));
+    
+    if (!series) {
+      // Default to first series if not found
+      window.location.href = 'series.html?id=1';
+      return;
+    }
+    
+    // Simulate loading delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Populate series information
+    document.getElementById('seriesTitle').textContent = series.title;
+    document.getElementById('seriesAuthor').textContent = series.author;
+    document.getElementById('seriesStatus').textContent = series.status.charAt(0).toUpperCase() + series.status.slice(1);
+    document.getElementById('seriesStatus').className = `badge ${series.status === 'completed' ? 'bg-success' : 'bg-primary'}`;
+    document.getElementById('seriesType').textContent = series.type.charAt(0).toUpperCase() + series.type.slice(1);
+    document.getElementById('seriesType').className = `badge ${series.type === 'manga' ? 'bg-info' : 'bg-warning'}`;
+    document.getElementById('seriesGenre').textContent = series.genre;
+    document.getElementById('seriesLatest').textContent = series.latest;
+    document.getElementById('seriesDescription').textContent = series.description;
+    document.getElementById('seriesCover').src = series.cover;
+    document.getElementById('seriesCover').alt = series.title;
+    document.getElementById('chapterCount').textContent = series.chapters;
+    
+    // Generate chapter list
+    generateChapterList(series.chapters, seriesId);
+    
+    // Hide loading, show content
+    document.getElementById('seriesLoading').classList.add('d-none');
+    document.getElementById('seriesDetails').classList.remove('d-none');
+    
+  } catch (error) {
+    console.error('Error loading series:', error);
+    window.location.href = 'index.html';
+  }
+}
+
+function generateChapterList(totalChapters, seriesId) {
+  const chapterList = document.getElementById('chapterList');
+  chapterList.innerHTML = '';
+  
+  // Show latest 20 chapters or all if less than 20
+  const chaptersToShow = Math.min(totalChapters, 20);
+  const startChapter = Math.max(1, totalChapters - chaptersToShow + 1);
+  
+  for (let i = totalChapters; i >= startChapter; i--) {
+    const col = document.createElement('div');
+    col.className = 'col-md-6 col-lg-4';
+    
+    col.innerHTML = `
+      <button class="btn btn-outline-secondary w-100 text-start chapter-btn" 
+              onclick="readChapter(${seriesId}, ${i})"
+              data-chapter="${i}">
+        <i class="fas fa-book-open me-2"></i>
+        Chapter ${i}
+        ${i === totalChapters ? '<span class="badge bg-primary ms-2">Latest</span>' : ''}
+      </button>
+    `;
+    
+    chapterList.appendChild(col);
+  }
+  
+  if (totalChapters > 20) {
+    const showMoreCol = document.createElement('div');
+    showMoreCol.className = 'col-12 text-center mt-3';
+    showMoreCol.innerHTML = `
+      <button class="btn btn-link" onclick="showAllChapters(${totalChapters}, ${seriesId})">
+        <i class="fas fa-chevron-down"></i> Show All ${totalChapters} Chapters
+      </button>
+    `;
+    chapterList.appendChild(showMoreCol);
+  }
+}
+
+function showAllChapters(totalChapters, seriesId) {
+  const chapterList = document.getElementById('chapterList');
+  chapterList.innerHTML = '';
+  
+  for (let i = totalChapters; i >= 1; i--) {
+    const col = document.createElement('div');
+    col.className = 'col-md-6 col-lg-4 mb-2';
+    
+    col.innerHTML = `
+      <button class="btn btn-outline-secondary w-100 text-start chapter-btn" 
+              onclick="readChapter(${seriesId}, ${i})"
+              data-chapter="${i}">
+        <i class="fas fa-book-open me-2"></i>
+        Chapter ${i}
+        ${i === totalChapters ? '<span class="badge bg-primary ms-2">Latest</span>' : ''}
+      </button>
+    `;
+    
+    chapterList.appendChild(col);
+  }
+}
+
+function startReading() {
+  const seriesId = getQuery('id');
+  readChapter(seriesId, 1);
+}
+
+function readLatest() {
+  const seriesId = getQuery('id');
+  const latestChapter = document.getElementById('chapterCount').textContent;
+  readChapter(seriesId, latestChapter);
+}
+
+function readChapter(seriesId, chapter) {
+  window.location.href = `reader.html?series=${seriesId}&chapter=${chapter}`;
+}
+
+function addToFavorites() {
+  const seriesId = getQuery('id');
+  const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+  
+  if (!favorites.includes(parseInt(seriesId))) {
+    favorites.push(parseInt(seriesId));
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+    showToast('Added to favorites!', 'success');
+  } else {
+    showToast('Already in favorites!', 'info');
+  }
+}
+
+function shareSeries() {
+  if (navigator.share) {
+    navigator.share({
+      title: document.getElementById('seriesTitle').textContent,
+      text: document.getElementById('seriesDescription').textContent,
+      url: window.location.href
+    });
+  } else {
+    // Fallback: copy to clipboard
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      showToast('Link copied to clipboard!', 'info');
+    });
+  }
+}
+
+function showToast(message, type = 'info') {
+  const toast = document.createElement('div');
+  toast.className = `alert alert-${type} position-fixed top-0 end-0 m-3`;
+  toast.style.zIndex = '9999';
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.remove();
+  }, 3000);
+}
+</script>
+</body>
+</html>
